@@ -8,9 +8,15 @@ const checkpointer = new MemorySaver();
 
 export async function runAgent({ sessionId = "default", message }) {
   try {
+    const groqApiKey = process.env.GROQ_API_KEY || process.env.OPENAI_API_KEY;
+
     const model = new ChatOpenAI({
-      model: "gpt-4o",
+      model: "openai/gpt-oss-120b",
       temperature: 0,
+      apiKey: groqApiKey,
+      configuration: {
+        baseURL: "https://api.groq.com/openai/v1",
+      },
     });
 
     const agent = createAgent({
